@@ -1,0 +1,41 @@
+:root { --bg:#07060d; --panel:#0e0b1a; --line:#2a1f4d; --green:#39ff9c; --violet:#a66bff; --pink:#ff4f8b; --amber:#ffd166; --text:#d9ffee; }
+* { box-sizing: border-box; }
+body { margin:0; background: radial-gradient(ellipse at top, #1a1033 0%, var(--bg) 60%) fixed; color:var(--text); font-family: 'JetBrains Mono','Fira Code',ui-monospace,Menlo,Consolas,monospace; line-height:1.5; }
+.app { max-width:1040px; margin:0 auto; padding:24px 16px 48px; }
+header { display:flex; align-items:center; gap:14px; }
+.ghost { filter: drop-shadow(0 0 10px var(--green)); animation: float 3s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+h1 { margin:0; font-size:2rem; letter-spacing:.08em; color:var(--green); text-shadow:0 0 14px rgba(57,255,156,.6); }
+h1 span { color:var(--violet); text-shadow:0 0 14px rgba(166,107,255,.7); }
+.tag { margin:0; color:#8f84b8; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:18px; box-shadow:0 0 24px rgba(166,107,255,.08); }
+h2 { margin:0 0 12px; font-size:.95rem; color:var(--green); font-weight:600; } h2 small { color:#8f84b8; }
+.presets { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.preset { text-align:left; background:#120d24; border:1px solid var(--line); color:var(--text); padding:12px; border-radius:8px; cursor:pointer; font:inherit; display:flex; flex-direction:column; gap:6px; transition:.15s; }
+.preset strong { color:var(--violet); } .preset span { font-size:.8rem; color:#9c92c4; }
+.preset:hover,.preset.on { border-color:var(--green); box-shadow:0 0 14px rgba(57,255,156,.35); }
+textarea { width:100%; min-height:150px; background:#05040a; color:var(--green); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; font-size:.82rem; resize:vertical; }
+textarea:focus,button:focus-visible { outline:2px solid var(--violet); outline-offset:2px; }
+.row { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.btn { background:var(--green); color:#07060d; border:0; border-radius:6px; padding:8px 14px; font:inherit; font-weight:700; cursor:pointer; }
+.btn.ghosty { background:transparent; color:var(--violet); border:1px solid var(--violet); }
+.btn:disabled { opacity:.4; cursor:not-allowed; }
+.btn:not(:disabled):hover { box-shadow:0 0 12px currentColor; }
+.summary { display:flex; flex-wrap:wrap; align-items:center; gap:20px; }
+.health { width:96px; height:96px; border-radius:50%; display:grid; place-content:center; text-align:center; border:3px solid var(--green); box-shadow:0 0 20px currentColor; }
+.health b { font-size:1.9rem; } .health small { font-size:.65rem; color:#8f84b8; }
+.health.ok { color:var(--green); border-color:var(--green); } .health.warn { color:var(--amber); border-color:var(--amber); } .health.bad { color:var(--pink); border-color:var(--pink); }
+dl { display:flex; gap:18px; flex-wrap:wrap; margin:0; flex:1; } dl div { min-width:70px; } dt { font-size:.7rem; color:#8f84b8; text-transform:uppercase; } dd { margin:0; font-size:1.15rem; color:var(--text); }
+.viz { width:100%; height:auto; background:#05040a; border-radius:8px; border:1px solid var(--line); }
+.pulse { animation: pulse 1.6s ease-in-out infinite; } @keyframes pulse { 50% { opacity:.3; } }
+.muted { color:#8f84b8; }
+.warnings { margin-top:14px; color:var(--amber); font-size:.85rem; } .warnings p { margin:2px 0; }
+.anomaly { border-left:4px solid var(--violet); background:#120d24; border-radius:6px; padding:10px 14px; margin-bottom:12px; }
+.anomaly header { gap:10px; flex-wrap:wrap; } .anomaly h3 { margin:0; font-size:1rem; } .anomaly em { color:#8f84b8; font-size:.75rem; margin-left:auto; }
+.anomaly p { margin:6px 0; } .anomaly ul { margin:6px 0; padding-left:20px; color:#b9a9ee; font-size:.85rem; } .fix { color:var(--green); font-size:.85rem; }
+.badge { text-transform:uppercase; font-size:.7rem; font-weight:800; padding:2px 8px; border-radius:4px; background:var(--violet); color:#07060d; }
+.anomaly.critical { border-color:var(--pink); } .anomaly.critical .badge { background:var(--pink); }
+.anomaly.high { border-color:var(--amber); } .anomaly.high .badge { background:var(--amber); }
+.anomaly.medium .badge { background:var(--violet); } .anomaly.low { border-color:var(--green); } .anomaly.low .badge { background:var(--green); }
+footer { margin-top:30px; text-align:center; color:#6a5f92; font-size:.78rem; }
+@media (prefers-reduced-motion: reduce) { .ghost,.pulse { animation:none; } }
