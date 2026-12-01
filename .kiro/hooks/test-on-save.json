@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run SpecterTrace tests on save",
+      "trigger": "PostFileSave",
+      "matcher": "^(src|tests)/.*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npm test --silent"
+      }
+    }
+  ]
+}
